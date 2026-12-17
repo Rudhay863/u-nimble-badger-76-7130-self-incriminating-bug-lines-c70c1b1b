@@ -15,6 +15,8 @@ ENTRY = (
 
 
 def main() -> None:
+    # Gate guard: the sealed scorer accepts 1-200 UTF-8 characters.
+    assert 1 <= len(ENTRY) <= 200, len(ENTRY)
     override = os.environ.get("OUTPUT_PATH")
     if override:
         destination = Path(override)
